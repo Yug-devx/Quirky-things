@@ -1,0 +1,6 @@
+{
+  "name": "QUIRKY THINGS",
+  "description": "A refined white and blush-pink women's boutique jewellery store with interactive colour variations, persistent cart, WhatsApp checkout, and a live Firebase admin panel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

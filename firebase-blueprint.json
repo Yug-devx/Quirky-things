@@ -1,0 +1,227 @@
+{
+  "entities": {
+    "Admin": {
+      "title": "Admin",
+      "description": "Authorized administrator account granting access to product, category, customer, and order management.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "owner"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Jewellery product category displayed in storefront filters and navigation.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-z0-9\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "description": { "type": "string", "maxLength": 280 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "displayOrder": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "name", "description", "imageUrl", "displayOrder", "active", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Boutique jewellery item containing bounded colour variations with dedicated images, SKUs, stock, and price adjustments.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 120, "pattern": "^[a-z0-9\\-]+$" },
+        "category": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "shortDescription": { "type": "string", "maxLength": 220 },
+        "description": { "type": "string", "maxLength": 2400 },
+        "material": { "type": "string", "maxLength": 160 },
+        "careInstructions": { "type": "string", "maxLength": 400 },
+        "dimensions": { "type": "string", "maxLength": 160 },
+        "weight": { "type": "string", "maxLength": 80 },
+        "basePrice": { "type": "number" },
+        "discountPrice": { "type": "number" },
+        "galleryImages": { "type": "array" },
+        "variations": { "type": "array" },
+        "featured": { "type": "boolean" },
+        "bestselling": { "type": "boolean" },
+        "newArrival": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "popularity": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name",
+        "slug",
+        "category",
+        "shortDescription",
+        "description",
+        "material",
+        "basePrice",
+        "variations",
+        "featured",
+        "bestselling",
+        "newArrival",
+        "active",
+        "popularity",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order snapshot containing immutable line-item snapshots, shipping details, and fulfillment status.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "pattern": "^QT-[A-Z0-9]{6,10}$", "maxLength": 16 },
+        "customerUid": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 7, "maxLength": 20, "pattern": "^[0-9+\\-\\s()]{7,20}$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "address": { "type": "string", "minLength": 5, "maxLength": 400 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "state": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "pinCode": { "type": "string", "minLength": 4, "maxLength": 12, "pattern": "^[0-9A-Za-z\\-\\s]{4,12}$" },
+        "notes": { "type": "string", "maxLength": 600 },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "shippingFee": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["Order Request / WhatsApp"] },
+        "status": { "type": "string", "enum": ["Pending", "Confirmed", "Processing", "Shipped", "Delivered", "Cancelled"] },
+        "stockDeducted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderNumber",
+        "customerUid",
+        "customerName",
+        "phone",
+        "email",
+        "address",
+        "city",
+        "state",
+        "pinCode",
+        "notes",
+        "items",
+        "subtotal",
+        "shippingFee",
+        "totalAmount",
+        "paymentMethod",
+        "status",
+        "stockDeducted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Customer contact record created during checkout (PII isolated to owner or admin).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "city": { "type": "string", "maxLength": 80 },
+        "state": { "type": "string", "maxLength": 80 },
+        "lastOrderNumber": { "type": "string", "maxLength": 16 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "phone", "city", "state", "lastOrderNumber", "createdAt", "updatedAt"]
+    },
+    "NewsletterSubscriber": {
+      "title": "NewsletterSubscriber",
+      "description": "Email newsletter subscription record.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "createdAt"]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Customer support or bespoke jewellery contact form message.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "subject", "message", "createdAt"]
+    },
+    "StoreMeta": {
+      "title": "StoreMeta",
+      "description": "Storefront configuration and seed status metadata.",
+      "type": "object",
+      "properties": {
+        "storeName": { "type": "string", "maxLength": 80 },
+        "whatsappNumber": { "type": "string", "maxLength": 20 },
+        "freeShippingThreshold": { "type": "number" },
+        "standardShippingFee": { "type": "number" },
+        "seededAt": { "type": "string", "format": "date-time" },
+        "seededBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["updatedAt"]
+    },
+    "AdminRoster": {
+      "title": "AdminRoster",
+      "description": "Owner-managed allowlist of up to 10 verified co-admin Google email addresses.",
+      "type": "object",
+      "properties": {
+        "emails": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["emails", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "Admin" },
+      "description": "Authorized admin accounts keyed by Firebase Auth UID."
+    },
+    "/admins_config/{docId}": {
+      "schema": { "$ref": "AdminRoster" },
+      "description": "Co-admin email allowlist managed exclusively by the primary owner."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "Category" },
+      "description": "Publicly readable product categories managed exclusively by admins."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "Product" },
+      "description": "Product catalogue with nested colour variations. Active products are publicly readable; inactive products and writes require admin."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "Order" },
+      "description": "Customer orders containing PII and item snapshots. Create is allowed for guests/customers as Pending only; reads, lists, updates, and deletes are restricted to admin or owning customer."
+    },
+    "/customers/{customerId}": {
+      "schema": { "$ref": "Customer" },
+      "description": "Customer contact directory strictly isolated to admin or owning authenticated user."
+    },
+    "/newsletter/{subscriberId}": {
+      "schema": { "$ref": "NewsletterSubscriber" },
+      "description": "Newsletter subscription records (create-only public, admin read/manage)."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "Inquiry" },
+      "description": "Contact page inquiries (create-only public, admin read/manage)."
+    },
+    "/meta/{docId}": {
+      "schema": { "$ref": "StoreMeta" },
+      "description": "Public storefront configuration and one-time seed sentinel managed by admin."
+    }
+  }
+}
